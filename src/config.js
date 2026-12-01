@@ -12,8 +12,8 @@ const invitationConfig = {
   // 1. COUPLE DETAILS
   // --------------------------------------------------------------------------
   couple: {
-    groomFirstName: "Sarithala Chandu",
-    groomFullName: "Sarithala Chandu",
+    groomFirstName: "Sarithala Chaandu",
+    groomFullName: "Sarithala Chaandu",
     brideFirstName: "Vuluvalapalli Kulsum",
     brideFullName: "Vuluvalapalli Kulsum",
     monogram: "C & K",
@@ -80,7 +80,7 @@ const invitationConfig = {
   // --------------------------------------------------------------------------
   sharing: {
     whatsappShareText:
-      "✨ *Bismillahir Rahmanir Rahim* ✨\n\nAssalamu Alaikum! You are cordially invited to the Engagement Ceremony of *Sarithala Chandu & Vuluvalapalli Kulsum* on *December 13, 2026*.\n\n📍 *Location:* https://maps.app.goo.gl/TFqwUZuLNMvgzB3x8\n\nView the invitation book here:",
+      "✨ *Bismillahir Rahmanir Rahim* ✨\n\nAssalamu Alaikum! You are cordially invited to the Engagement Ceremony of *Sarithala Chaandu & Vuluvalapalli Kulsum* on *December 13, 2026*.\n\n📍 *Location:* https://maps.app.goo.gl/TFqwUZuLNMvgzB3x8\n\nView the invitation book here:",
   },
 
   // --------------------------------------------------------------------------
@@ -90,7 +90,7 @@ const invitationConfig = {
     en: {
       langLabel: "English",
       readInPrompt: "Language:",
-      groomName: "Sarithala Chandu",
+      groomName: "Sarithala Chaandu",
       brideName: "Vuluvalapalli Kulsum",
       withConjunction: "with",
       groomRole: "Groom",
@@ -118,7 +118,7 @@ const invitationConfig = {
       openMapsBtn: "Open Google Maps Location",
       shareWhatsAppBtn: "Share on WhatsApp",
       whatsappShareText:
-        "✨ *Bismillahir Rahmanir Rahim* ✨\n\nAssalamu Alaikum! You are cordially invited to the Engagement Ceremony of *Sarithala Chandu & Vuluvalapalli Kulsum* on *December 13, 2026*.\n\n📍 *Location:* https://maps.app.goo.gl/TFqwUZuLNMvgzB3x8",
+        "✨ *Bismillahir Rahmanir Rahim* ✨\n\nAssalamu Alaikum! You are cordially invited to the Engagement Ceremony of *Sarithala Chaandu & Vuluvalapalli Kulsum* on *December 13, 2026*.\n\n📍 *Location:* https://maps.app.goo.gl/TFqwUZuLNMvgzB3x8",
       navCover: "Cover",
       navBlessings: "Blessings",
       navVenue: "Venue",

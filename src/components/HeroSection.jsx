@@ -10,7 +10,7 @@ import {
 /**
  * HeroSection Component
  * Clean, focused presentation of Bismillah, Salam, Couple Names
- * (Sarithala Chandu & Vuluvalapalli Kulsum), and the Engagement Date.
+ * (Sarithala Chaandu & Vuluvalapalli Kulsum), and the Engagement Date.
  */
 export default function HeroSection({ config }) {
   const firstPerson =
