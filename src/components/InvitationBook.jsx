@@ -1,1338 +1,296 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
-import {
-  FloralGoldDivider,
-  CornerOrnament,
-  MosqueArchCrown,
-  IslamicStarIcon,
-} from './IslamicOrnaments';
+import React, { useEffect, useRef, useState } from 'react';
 
-/**
- * Calculate countdown remaining time until the engagement date
- */
-function calculateTimeLeft(targetDateString, fallbackDateObj) {
-  const targetTime =
-    new Date(targetDateString).getTime() || fallbackDateObj.getTime();
-  const now = Date.now();
-  const difference = targetTime - now;
-
-  if (difference <= 0) {
-    return { isComplete: true, days: 0, hours: 0, minutes: 0, seconds: 0 };
-  }
-
-  return {
-    isComplete: false,
-    days: Math.floor(difference / (1000 * 60 * 60 * 24)),
-    hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
-    minutes: Math.floor((difference / 1000 / 60) % 60),
-    seconds: Math.floor((difference / 1000) % 60),
-  };
-}
-
-/**
- * Creative Celestial Pearl & Rose-Gold Medallion Dial for Countdown
- */
-function CelestialCountdownDial({
-  value,
-  label,
-  gradId,
-  progressPercent,
-  isSeconds,
-}) {
-  const radius = 26;
-  const circumference = 2 * Math.PI * radius;
-  const clamped = Math.max(4, Math.min(100, progressPercent));
-  const strokeDashoffset = circumference - (clamped / 100) * circumference;
+function FlowerCanopy({ className }) {
+  const blooms = [
+    { x: 30, y: 29, size: 23, color: '#eec0ce', center: '#c9829d' },
+    { x: 91, y: 40, size: 31, color: '#f2d6d3', center: '#d49ca8' },
+    { x: 152, y: 18, size: 27, color: '#c8b7d9', center: '#9e87b8' },
+    { x: 208, y: 36, size: 24, color: '#f4e3d8', center: '#d6ad9e' },
+    { x: 259, y: 14, size: 22, color: '#e1b5c5', center: '#be819c' },
+    { x: 52, y: 84, size: 22, color: '#d8b8d7', center: '#af8bbd' },
+    { x: 125, y: 89, size: 19, color: '#f1ded6', center: '#d3a9a1' },
+    { x: 16, y: 134, size: 17, color: '#eec7d4', center: '#c88ca5' },
+  ];
+  const clusters = [
+    { x: 42, y: 49, scale: 1.15, color: '#d3aed2' },
+    { x: 111, y: 50, scale: .85, color: '#f0d7dc' },
+    { x: 180, y: 40, scale: 1, color: '#c6b0d7' },
+    { x: 244, y: 26, scale: .72, color: '#efd0d6' },
+  ];
 
   return (
-    <div
-      className={`celestial-dial-item ${
-        isSeconds ? 'celestial-dial-item--pulse' : ''
-      }`}
-    >
-      <div className="celestial-dial-circle">
-        {/* Crown Pearl at 12 o'clock */}
-        <span className="dial-crown-pearl" aria-hidden="true" />
+    <svg className={className} viewBox="0 0 300 270" fill="none" aria-hidden="true">
+      <g stroke="#98a487" strokeWidth="2" strokeLinecap="round" opacity=".8">
+        <path d="M-10 23C70 9 151 0 300 8M9 35C15 86 13 145 24 226M55 25C82 68 91 112 89 175M139 13C151 49 154 92 167 133M217 7C232 37 248 68 257 98" />
+      </g>
+      <g fill="#a9b49b">
+        <path d="M18 45C-5 32-6 13 10 5C25 12 30 29 18 45ZM27 72C36 47 53 43 63 50C60 66 44 77 27 72ZM19 111C-1 101-3 85 8 77C21 83 26 96 19 111ZM22 157C30 134 45 131 53 139C50 153 38 163 22 157Z" />
+        <path d="M79 52C57 47 48 32 57 20C73 23 83 35 79 52ZM89 92C96 70 112 63 122 71C119 85 105 95 89 92ZM149 47C128 43 119 29 126 18C142 20 152 33 149 47ZM159 78C166 58 180 53 190 60C186 74 174 83 159 78ZM235 42C217 38 210 25 218 16C231 18 239 29 235 42Z" />
+      </g>
+      <g fill="#d2dbc0" opacity=".8">
+        <path d="M7 64C-4 54-3 43 5 38C15 43 18 54 7 64ZM34 125C40 109 51 106 58 112C56 123 46 129 34 125ZM102 63C107 48 119 44 125 51C122 62 113 68 102 63ZM172 30C178 14 190 10 197 16C195 27 184 34 172 30ZM247 66C252 52 264 49 270 55C267 66 257 71 247 66Z" />
+      </g>
+      {clusters.map(({ x, y, scale, color }) => (
+        <g key={x} transform={`translate(${x} ${y}) scale(${scale})`}>
+          <path d="M0 0C4 33 1 77 10 127" stroke="#b8ae9a" strokeWidth="1.5" />
+          <g fill={color}>
+            <ellipse cx="-7" cy="17" rx="8" ry="12" transform="rotate(-35 -7 17)" />
+            <ellipse cx="9" cy="25" rx="9" ry="13" transform="rotate(32 9 25)" />
+            <ellipse cx="-6" cy="41" rx="8" ry="12" transform="rotate(-36 -6 41)" />
+            <ellipse cx="10" cy="51" rx="8" ry="12" transform="rotate(32 10 51)" />
+            <ellipse cx="-3" cy="67" rx="7" ry="11" transform="rotate(-35 -3 67)" />
+            <ellipse cx="10" cy="78" rx="7" ry="10" transform="rotate(30 10 78)" />
+            <ellipse cx="2" cy="94" rx="6" ry="9" transform="rotate(-30 2 94)" />
+            <ellipse cx="10" cy="108" rx="5" ry="8" />
+          </g>
+          <g fill="#f7e6ea" opacity=".45">
+            <ellipse cx="-8" cy="15" rx="3" ry="7" transform="rotate(-35 -8 15)" />
+            <ellipse cx="8" cy="49" rx="3" ry="7" transform="rotate(32 8 49)" />
+            <ellipse cx="-3" cy="65" rx="3" ry="6" transform="rotate(-35 -3 65)" />
+          </g>
+        </g>
+      ))}
+      {blooms.map(({ x, y, size, color, center }) => (
+        <g key={`${x}-${y}`} transform={`translate(${x} ${y}) scale(${size / 30})`}>
+          <g fill={color}>
+            {[0, 60, 120, 180, 240, 300].map((angle) => (
+              <ellipse key={angle} cx="0" cy="-12" rx="10" ry="17" transform={`rotate(${angle})`} />
+            ))}
+          </g>
+          <g fill="#fff3ef" opacity=".35">
+            <ellipse cx="-2" cy="-10" rx="5" ry="11" transform="rotate(-25)" />
+            <ellipse cx="2" cy="-10" rx="5" ry="11" transform="rotate(105)" />
+            <ellipse cx="1" cy="-10" rx="5" ry="11" transform="rotate(225)" />
+          </g>
+          <circle r="8" fill={center} />
+          <circle r="3" fill="#f5ded3" />
+        </g>
+      ))}
+      <g fill="#f5e1d3" opacity=".85">
+        <circle cx="72" cy="119" r="3" /><circle cx="143" cy="62" r="3" />
+        <circle cx="200" cy="87" r="2.5" /><circle cx="35" cy="190" r="2.5" />
+        <circle cx="104" cy="151" r="2" /><circle cx="220" cy="58" r="2" />
+      </g>
+    </svg>
+  );
+}
 
-        {/* Rotating Outer Filigree Halo + Live Progress Ring */}
-        <svg
-          className="celestial-dial-svg"
-          viewBox="0 0 64 64"
-          aria-hidden="true"
-        >
-          <defs>
-            <linearGradient
-              id={`dialGrad-${gradId}`}
-              x1="0%"
-              y1="0%"
-              x2="100%"
-              y2="100%"
-            >
-              <stop offset="0%" stopColor="#d88c9a" />
-              <stop offset="50%" stopColor="#9e3d55" />
-              <stop offset="100%" stopColor="#5e1b2c" />
-            </linearGradient>
-          </defs>
-
-          {/* Outer dotted pearl track */}
-          <circle
-            cx="32"
-            cy="32"
-            r="30"
-            fill="none"
-            stroke="rgba(181, 101, 118, 0.35)"
-            strokeWidth="1"
-            strokeDasharray="2 3.5"
-            className="dial-rotating-halo"
-          />
-
-          {/* Soft inner track */}
-          <circle
-            cx="32"
-            cy="32"
-            r={radius}
-            fill="rgba(255, 250, 252, 0.9)"
-            stroke="rgba(194, 120, 110, 0.22)"
-            strokeWidth="2.8"
-          />
-
-          {/* Animated Rose-Gold Progress Arc */}
-          <circle
-            cx="32"
-            cy="32"
-            r={radius}
-            fill="none"
-            stroke={`url(#dialGrad-${gradId})`}
-            strokeWidth="3"
-            strokeLinecap="round"
-            strokeDasharray={circumference}
-            strokeDashoffset={strokeDashoffset}
-            transform="rotate(-90 32 32)"
-            className="dial-progress-arc"
-          />
-        </svg>
-
-        {/* Center Number */}
-        <div className="celestial-dial-center">
-          <span className="celestial-dial-number">{value}</span>
-        </div>
-      </div>
-
-      {/* Ribbon Pill Label */}
-      <span className="celestial-dial-label">{label}</span>
+function FlowerBorder() {
+  return (
+    <div className="section-flowers" aria-hidden="true">
+      <FlowerCanopy className="section-flower section-flower-left" />
+      <FlowerCanopy className="section-flower section-flower-right" />
     </div>
   );
 }
 
-/**
- * InvitationBook
- *
- * Interactive Luxury Handcrafted Floral-Resin & Pearl Engagement Invitation Book:
- * - Starts with a Royal Welcome Language Gate asking the guest whether they want to read in English or Telugu (తెలుగు).
- * - After selecting a language, unveils the Front Cover (Face of the Book) in their chosen language.
- * - Mobile View: 3D Page-Turning Hardcover Book (Cover -> Blessings -> Venue & Maps).
- * - Desktop View: Centered closed cover unfolding into a 2-sided open book spread.
- */
-export default function InvitationBook({ config, onFirstOpen }) {
-  const { couple, welcome, greeting, date, venue, dua, sharing, translations } =
-    config;
-
-  // Step 0: Ask the user which language they want to read BEFORE showing the book
-  const [hasChosenLanguage, setHasChosenLanguage] = useState(false);
-
-  // Language state: 'en' (English) or 'te' (Telugu)
-  const [language, setLanguage] = useState('en');
-  const t =
-    (translations && translations[language]) ||
-    (translations && translations.en) ||
-    {};
-
-  // Responsive state (Phone / Tablet portrait <= 768px)
-  const [isMobile, setIsMobile] = useState(
-    typeof window !== 'undefined' ? window.innerWidth <= 768 : false
+function StarMark({ className = '' }) {
+  return (
+    <svg className={`star-mark ${className}`} viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 3 29 12 39 9 36 19 45 24 36 29 39 39 29 36 24 45 19 36 9 39 12 29 3 24 12 19 9 9 19 12 24 3Z" />
+      <path d="M24 12 28 20 36 24 28 28 24 36 20 28 12 24 20 20 24 12Z" />
+      <circle cx="24" cy="24" r="2" fill="currentColor" stroke="none" />
+    </svg>
   );
+}
+
+function Rings() {
+  return (
+    <svg className="rings" viewBox="0 0 72 52" fill="none" aria-hidden="true">
+      <g stroke="currentColor" strokeWidth="1.5">
+        <ellipse cx="27" cy="29" rx="12" ry="17" transform="rotate(-27 27 29)" />
+        <ellipse cx="45" cy="29" rx="12" ry="17" transform="rotate(27 45 29)" />
+        <path d="m51 5 5 4-5 5-5-5 5-4Z" fill="#e8d9bd" strokeLinejoin="round" />
+      </g>
+    </svg>
+  );
+}
+
+function Crescent({ className = '' }) {
+  return (
+    <svg className={className} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <path d="M43 8a24 24 0 1 0 13 39A22 22 0 0 1 43 8Z" stroke="currentColor" strokeWidth="1.2" />
+      <path d="m47 14 2 4 4 2-4 2-2 4-2-4-4-2 4-2 2-4Z" fill="currentColor" />
+    </svg>
+  );
+}
+
+function VenueIcon() {
+  return (
+    <svg className="detail-icon" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 41S12 30 12 20a12 12 0 1 1 24 0c0 10-12 21-12 21ZM24 16a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z" />
+    </svg>
+  );
+}
+
+function Countdown({ date, translations }) {
+  const [now, setNow] = useState(Date.now);
 
   useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth <= 768);
-    };
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    const timer = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(timer);
   }, []);
 
-  // Desktop book state: ALWAYS starts false (Closed Front Cover)
-  const [isOpen, setIsOpen] = useState(false);
+  const remaining = new Date(date.isoStartDateTime).getTime() - now;
+  const end = new Date(date.isoEndDateTime).getTime();
 
-  // Mobile 3D book page index: ALWAYS starts 0 (Front Cover)
-  const [mobilePage, setMobilePage] = useState(0);
+  if (!Number.isFinite(remaining) || !Number.isFinite(end)) {
+    return <p className="countdown-message">Countdown unavailable. Please check the configured event dates.</p>;
+  }
 
-  const touchStartXRef = useRef(null);
-  const touchStartYRef = useRef(null);
-  const lastNavTimeRef = useRef(0);
-
-  // 3D Parallax Tilt state for front cover portrait (Mouse + Touch)
-  const [tilt, setTilt] = useState({ x: 0, y: 0, glareX: 50, glareY: 50 });
-
-  const applyTiltFromPoint = (clientX, clientY, rect) => {
-    const x = clientX - rect.left;
-    const y = clientY - rect.top;
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-    const rotateX = Math.max(
-      -14,
-      Math.min(14, ((y - centerY) / centerY) * -12)
-    );
-    const rotateY = Math.max(-14, Math.min(14, ((x - centerX) / centerX) * 12));
-    const glareX = Math.max(0, Math.min(100, (x / rect.width) * 100));
-    const glareY = Math.max(0, Math.min(100, (y / rect.height) * 100));
-    setTilt({ x: rotateX, y: rotateY, glareX, glareY });
-  };
-
-  const handleCoverMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    applyTiltFromPoint(e.clientX, e.clientY, rect);
-  };
-
-  const handleCoverTouchMove = (e) => {
-    if (!e.touches || !e.touches[0]) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    applyTiltFromPoint(e.touches[0].clientX, e.touches[0].clientY, rect);
-  };
-
-  const handleCoverLeave = () => {
-    setTilt({ x: 0, y: 0, glareX: 50, glareY: 50 });
-  };
-
-  const groomDisplay = t.groomName || couple.groomFullName;
-  const brideDisplay = t.brideName || couple.brideFullName;
-
-  const firstPerson =
-    couple.order === 'bride-first' ? brideDisplay : groomDisplay;
-  const secondPerson =
-    couple.order === 'bride-first' ? groomDisplay : brideDisplay;
-
-  // Live countdown timer state
-  const fallbackDate = new Date(
-    date.year,
-    date.monthNumber - 1,
-    date.dayOfMonth,
-    0,
-    0,
-    0
-  );
-  const getInitialTime = useCallback(
-    () => calculateTimeLeft(date.isoStartDateTime, fallbackDate),
-    [date.isoStartDateTime, date.year, date.monthNumber, date.dayOfMonth]
-  );
-  const [timeLeft, setTimeLeft] = useState(getInitialTime);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setTimeLeft(getInitialTime());
-    }, 1000);
-    return () => clearInterval(timer);
-  }, [getInitialTime]);
-
-  const padNumber = (num) => String(num).padStart(2, '0');
-
-  const triggerOpenAudio = useCallback(() => {
-    if (onFirstOpen) {
-      onFirstOpen();
-    }
-  }, [onFirstOpen]);
-
-  // Handler when the guest chooses their language on the initial welcome gate
-  const handleInitialLanguageChoice = (langCode) => {
-    lastNavTimeRef.current = Date.now();
-    setLanguage(langCode);
-    setIsOpen(false);
-    setMobilePage(0);
-    setHasChosenLanguage(true);
-    triggerOpenAudio();
-  };
-
-  // Desktop open / close
-  const handleOpenDesktop = useCallback(() => {
-    const now = Date.now();
-    if (now - lastNavTimeRef.current < 350) return;
-    lastNavTimeRef.current = now;
-
-    if (!isOpen) {
-      triggerOpenAudio();
-    }
-    setIsOpen(true);
-    setMobilePage(1);
-  }, [isOpen, triggerOpenAudio]);
-
-  const handleCloseDesktop = useCallback(() => {
-    const now = Date.now();
-    if (now - lastNavTimeRef.current < 350) return;
-    lastNavTimeRef.current = now;
-
-    setIsOpen(false);
-    setMobilePage(0);
-  }, []);
-
-  // Mobile page navigation (with 350ms debounce to prevent touch + click double-jumps)
-  const handleGoToMobilePage = useCallback(
-    (pageIdx) => {
-      const now = Date.now();
-      if (now - lastNavTimeRef.current < 350) return;
-      lastNavTimeRef.current = now;
-
-      if (pageIdx > 0) {
-        triggerOpenAudio();
-        setIsOpen(true);
-      } else {
-        setIsOpen(false);
-      }
-      setMobilePage(pageIdx);
-    },
-    [triggerOpenAudio]
-  );
-
-  const handleNext = useCallback(() => {
-    if (!hasChosenLanguage) return;
-    if (isMobile) {
-      if (mobilePage < 2) {
-        handleGoToMobilePage(mobilePage + 1);
-      }
-    } else {
-      handleOpenDesktop();
-    }
-  }, [
-    hasChosenLanguage,
-    isMobile,
-    mobilePage,
-    handleGoToMobilePage,
-    handleOpenDesktop,
-  ]);
-
-  const handlePrev = useCallback(() => {
-    if (!hasChosenLanguage) return;
-    if (isMobile) {
-      if (mobilePage > 0) {
-        handleGoToMobilePage(mobilePage - 1);
-      }
-    } else {
-      handleCloseDesktop();
-    }
-  }, [hasChosenLanguage, isMobile, mobilePage, handleGoToMobilePage, handleCloseDesktop]);
-
-  // Keyboard navigation
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (!hasChosenLanguage) return;
-      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') {
-        handleNext();
-      } else if (e.key === 'ArrowLeft' || e.key === 'Escape') {
-        handlePrev();
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [hasChosenLanguage, handleNext, handlePrev]);
-
-  // Mobile touch swipe gestures
-  const handleTouchStart = (e) => {
-    if (!hasChosenLanguage) return;
-    touchStartXRef.current = e.touches[0].clientX;
-    touchStartYRef.current = e.touches[0].clientY;
-  };
-
-  const handleTouchEnd = (e) => {
-    if (!hasChosenLanguage || touchStartXRef.current === null) return;
-    const deltaX = e.changedTouches[0].clientX - touchStartXRef.current;
-    const deltaY = Math.abs(
-      e.changedTouches[0].clientY - (touchStartYRef.current || 0)
-    );
-    if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > deltaY) {
-      if (deltaX < -40) handleNext();
-      if (deltaX > 40) handlePrev();
-    }
-    touchStartXRef.current = null;
-    touchStartYRef.current = null;
-  };
-
-  // Language switch handler once inside the book
-  const handleSelectLanguage = (langCode, e) => {
-    if (e) e.stopPropagation();
-    setLanguage(langCode);
-  };
-
-  // WhatsApp share action (shares in currently selected language!)
-  const handleShareOnWhatsApp = (e) => {
-    e.stopPropagation();
-    const currentUrl = window.location.href;
-    const shareMsg = t.whatsappShareText || sharing.whatsappShareText;
-    const text = `${shareMsg} ${currentUrl}`;
-    const encoded = encodeURIComponent(text);
-    window.open(`https://api.whatsapp.com/send?text=${encoded}`, '_blank');
-  };
-
-  // --------------------------------------------------------------------------
-  // STEP 0: PRE-BOOK LANGUAGE SELECTION WELCOME SCREEN
-  // --------------------------------------------------------------------------
-  if (!hasChosenLanguage) {
+  if (remaining <= 0) {
     return (
-      <div className="twoside-book-viewport lang-gate-viewport">
-        <div
-          className="language-welcome-gate"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="lang-gate-title"
-        >
-          <CornerOrnament position="top-left" />
-          <CornerOrnament position="top-right" />
-          <CornerOrnament position="bottom-left" />
-          <CornerOrnament position="bottom-right" />
-          <MosqueArchCrown className="page-arch" />
-
-          {/* Ambient Floating Rose Petals & Sparkles */}
-          <div className="cover-ambient-effects" aria-hidden="true">
-            <span className="floating-petal petal-1">🌸</span>
-            <span className="floating-petal petal-2">✨</span>
-            <span className="floating-petal petal-3">🌸</span>
-            <span className="floating-petal petal-4">✨</span>
-          </div>
-
-          <div className="lang-gate-body">
-            <p className="arabic-bismillah-cover" lang="ar" dir="rtl">
-              {welcome.bismillahArabic}
-            </p>
-
-            {/* 3D Couple Cameo Preview */}
-            <div className="lang-gate-cameo-wrap">
-              <span className="portrait-crown-pearl" aria-hidden="true" />
-              <div className="lang-gate-cameo">
-                <img
-                  src="./images/couple-3d.png"
-                  alt="Sarithala Chandu & Vuluvalapalli Kulsum"
-                  className="lang-gate-cameo-img"
-                />
-              </div>
-            </div>
-
-            {/* Bilingual Couple Header */}
-            <div className="lang-gate-couple-header">
-              <span className="welcome-badge-cover">
-                ✦ Engagement Invitation • నిశ్చితార్థ ఆహ్వానం ✦
-              </span>
-              <h1 id="lang-gate-title" className="lang-gate-names-en">
-                Sarithala Chandu <span>&amp;</span> Vuluvalapalli Kulsum
-              </h1>
-              <p className="lang-gate-names-te" lang="te">
-                సరితాల చాందు &amp; వులువలపల్లి కుల్సుమ్
-              </p>
-            </div>
-
-            <FloralGoldDivider />
-
-            {/* Bilingual Prompt */}
-            <div className="lang-gate-prompt-box">
-              <p className="lang-gate-prompt-en">
-                In which language would you like to read the invitation?
-              </p>
-              <p className="lang-gate-prompt-te" lang="te">
-                మీరు ఆహ్వాన పత్రికను ఏ భాషలో చదవాలనుకుంటున్నారు?
-              </p>
-            </div>
-
-            {/* Two Luxury Language Choice Cards/Buttons */}
-            <div className="lang-gate-choice-grid">
-              <button
-                type="button"
-                className="lang-choice-card lang-choice-card--en"
-                onClick={() => handleInitialLanguageChoice('en')}
-              >
-                <span className="lang-choice-badge">A</span>
-                <span className="lang-choice-main">English</span>
-                <span className="lang-choice-sub">Read in English →</span>
-              </button>
-
-              <button
-                type="button"
-                className="lang-choice-card lang-choice-card--te"
-                onClick={() => handleInitialLanguageChoice('te')}
-                lang="te"
-              >
-                <span className="lang-choice-badge">అ</span>
-                <span className="lang-choice-main">తెలుగు</span>
-                <span className="lang-choice-sub">తెలుగులో చదవండి →</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
+      <p className="countdown-message">
+        {now <= end ? 'Alhamdulillah, today is our engagement day' : 'Thank you for your blessings'}
+        <span lang="te">
+          {now <= end ? 'అల్హందులిల్లాహ్, నేడే మా నిశ్చితార్థ శుభదినం' : 'మీ ఆశీస్సులకు ధన్యవాదాలు'}
+        </span>
+      </p>
     );
   }
 
-  // --------------------------------------------------------------------------
-  // SHARED PAGE CONTENT RENDERERS
-  // --------------------------------------------------------------------------
-
-  // 1. FRONT COVER (Face of the Book with 3D Animated Couple)
-  const renderCoverContent = () => (
-    <>
-      <div className="cover-spine-trim" aria-hidden="true">
-        <span className="spine-gold-rib" />
-        <span className="spine-gold-rib" />
-        <span className="spine-gold-rib" />
-        <span className="spine-gold-rib" />
-        <span className="spine-gold-rib" />
-      </div>
-
-      {/* 4 Lush Pressed-Floral & Pearl Resin Corners */}
-      <CornerOrnament position="top-left" />
-      <CornerOrnament position="top-right" />
-      <CornerOrnament position="bottom-left" />
-      <CornerOrnament position="bottom-right" />
-
-      {/* Side Pearl & Blossom Resin Accents */}
-      <div className="resin-edge-pearls" aria-hidden="true">
-        <span className="edge-pearl pearl-left-top" />
-        <span className="edge-pearl pearl-left-bottom" />
-        <span className="edge-pearl pearl-right-top" />
-        <span className="edge-pearl pearl-right-bottom" />
-      </div>
-
-      {/* Ambient Floating Rose Petals & Sparkles */}
-      <div className="cover-ambient-effects" aria-hidden="true">
-        <span className="floating-petal petal-1">🌸</span>
-        <span className="floating-petal petal-2">✨</span>
-        <span className="floating-petal petal-3">🌸</span>
-        <span className="floating-petal petal-4">✨</span>
-        <span className="floating-petal petal-5">🌸</span>
-      </div>
-
-      <div className="page-body cover-page-body">
-        {/* Top Bismillah Calligraphy & Badge */}
-        <div className="cover-header-group">
-          <p className="arabic-bismillah-cover" lang="ar" dir="rtl">
-            {welcome.bismillahArabic}
-          </p>
-
-          <span className="welcome-badge-cover">
-            ✦ {t.badgeText || welcome.badgeText} ✦
-          </span>
-        </div>
-
-        {/* 3D Animated Couple Portrait in Royal Islamic Arch Frame */}
-        <div
-          className="cover-portrait-wrapper"
-          onMouseMove={handleCoverMouseMove}
-          onMouseLeave={handleCoverLeave}
-          onTouchMove={handleCoverTouchMove}
-          onTouchEnd={handleCoverLeave}
-          style={
-            tilt.x !== 0 || tilt.y !== 0
-              ? {
-                  transform: `perspective(750px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg) scale3d(1.02, 1.02, 1.02)`,
-                }
-              : undefined
-          }
-          title={`${firstPerson} & ${secondPerson}`}
-        >
-          <div className="portrait-glow-halo" aria-hidden="true" />
-          <div className="portrait-crown-pearl" aria-hidden="true" />
-          <div className="portrait-arch-frame">
-            <img
-              src="./images/couple-3d.png"
-              alt="3D Animated Couple — Sarithala Chandu & Vuluvalapalli Kulsum"
-              className="cover-portrait-img"
-              loading="eager"
-            />
-            <div className="portrait-light-sweep" aria-hidden="true" />
-            <div
-              className="portrait-shimmer-glare"
-              style={{
-                background: `radial-gradient(circle at ${tilt.glareX}% ${tilt.glareY}%, rgba(255,255,255,0.48) 0%, rgba(255,255,255,0.05) 45%, transparent 70%)`,
-              }}
-              aria-hidden="true"
-            />
-            <div className="portrait-gold-rim" aria-hidden="true" />
-          </div>
-        </div>
-
-        {/* Couple Names & Date */}
-        <div className="cover-info-group">
-          <h1
-            className={`book-cover-names ${
-              language === 'te' ? 'book-cover-names--te' : ''
-            }`}
-          >
-            <span className="cover-person-line">{firstPerson}</span>
-            <span className="book-ampersand">
-              <span className="amp-line" />
-              <em>{t.withConjunction || 'with'}</em>
-              <span className="amp-line" />
-            </span>
-            <span className="cover-person-line">{secondPerson}</span>
-          </h1>
-
-          <div className="cover-date-ribbon">
-            <span className="ribbon-star">✦</span>
-            <span className="welcome-date-pill">
-              {t.fullDateDisplay ||
-                `${date.dayOfWeek}, ${date.monthName} ${date.dayOfMonth}, ${date.year}`}
-            </span>
-            <span className="ribbon-star">✦</span>
-          </div>
-
-          <div className="cover-open-cta-pill">
-            <span>{t.openBookCta || 'Tap to Open Book'}</span>
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <polyline points="9 18 15 12 9 6" />
-            </svg>
-          </div>
-        </div>
-      </div>
-    </>
-  );
-
-  // 2. INSIDE PAGE 1 (Blessings, Greeting, Couple Showcase & Dua)
-  const renderLeftPageContent = () => (
-    <>
-      <CornerOrnament position="top-left" />
-      <CornerOrnament position="top-right" />
-      <CornerOrnament position="bottom-left" />
-      <CornerOrnament position="bottom-right" />
-      <MosqueArchCrown className="page-arch" />
-
-      <div className="page-body">
-        <p className="arabic-bismillah" lang="ar" dir="rtl">
-          {welcome.bismillahArabic}
-        </p>
-        <p className="arabic-salam" lang="ar" dir="rtl">
-          {greeting.salamArabic}
-        </p>
-        <p className="salam-transliteration">
-          {t.salamTransliteration || greeting.salamTransliteration}
-        </p>
-
-        <p className="invitation-lead">
-          {t.invitationLead || greeting.invitationLead}
-        </p>
-
-        {/* Royal Couple Showcase Plaque with Cameo Medallion */}
-        <div className="hero-couple-showcase">
-          <div className="couple-mini-cameo" aria-hidden="true">
-            <img
-              src="./images/couple-3d.png"
-              alt=""
-              className="couple-mini-cameo-img"
-            />
-          </div>
-
-          <span className="couple-role-pill">{t.groomRole || 'Groom'}</span>
-          <h2
-            className={`hero-couple-name ${
-              language === 'te' ? 'hero-couple-name--te' : ''
-            }`}
-          >
-            {firstPerson}
-          </h2>
-
-          <span className="hero-couple-conjunction">
-            <IslamicStarIcon size={11} />
-            <span>{t.withConjunction || 'with'}</span>
-            <IslamicStarIcon size={11} />
-          </span>
-
-          <span className="couple-role-pill">{t.brideRole || 'Bride'}</span>
-          <h2
-            className={`hero-couple-name ${
-              language === 'te' ? 'hero-couple-name--te' : ''
-            }`}
-          >
-            {secondPerson}
-          </h2>
-        </div>
-
-        {/* Islamic Blessing Dua */}
-        <div className="page-dua-container">
-          <FloralGoldDivider />
-          <p className="arabic-blessing-compact" lang="ar" dir="rtl">
-            {dua.blessingDuaArabic}
-          </p>
-          <p className="dua-translation-compact">
-            {t.blessingDuaTranslation || dua.blessingDuaTranslation}
-          </p>
-        </div>
-      </div>
-
-      <div className="page-footer-row">
-        <button
-          type="button"
-          className="page-corner-btn"
-          onClick={(e) => {
-            e.stopPropagation();
-            if (isMobile) handleGoToMobilePage(0);
-            else handleCloseDesktop();
-          }}
-          title={t.pageBackToCover || 'Back to Book Cover'}
-        >
-          {t.pageBackToCover || '← Cover'}
-        </button>
-
-        {isMobile ? (
-          <button
-            type="button"
-            className="page-corner-btn page-corner-btn--highlight"
-            onClick={(e) => {
-              e.stopPropagation();
-              handleGoToMobilePage(2);
-            }}
-            title={t.pageToVenue || 'Turn to Venue & Date page'}
-          >
-            {t.pageToVenue || 'Venue & Date →'}
-          </button>
-        ) : (
-          <span className="page-num-label">
-            {t.footerBlessingsLabel || 'Blessings & Union'}
-          </span>
-        )}
-      </div>
-    </>
-  );
-
-  // 3. INSIDE PAGE 2 (Save The Date, Creative Celestial Countdown & Venue)
-  const renderRightPageContent = () => {
-    const daysProgress = Math.min(
-      100,
-      Math.max(8, ((365 - (timeLeft.days % 365)) / 365) * 100)
-    );
-    const hoursProgress = (timeLeft.hours / 24) * 100;
-    const minsProgress = (timeLeft.minutes / 60) * 100;
-    const secsProgress = (timeLeft.seconds / 60) * 100;
-
-    return (
-      <>
-        <CornerOrnament position="top-left" />
-        <CornerOrnament position="top-right" />
-        <CornerOrnament position="bottom-left" />
-        <CornerOrnament position="bottom-right" />
-        <MosqueArchCrown className="page-arch" />
-
-        <div className="page-body">
-          <span className="section-eyebrow">
-            {t.saveTheDateEyebrow || '✦ Save The Date ✦'}
-          </span>
-
-          {/* Royal 3-Column Date Showcase */}
-          <div className="royal-date-showcase">
-            <span className="date-col-side">
-              {t.dayOfWeek || date.dayOfWeek}
-            </span>
-            <div className="date-col-center">
-              <span className="date-month-label">
-                {t.monthName || date.monthName}
-              </span>
-              <span className="date-day-giant">{date.dayOfMonth}</span>
-            </div>
-            <span className="date-col-side">{date.year}</span>
-          </div>
-
-          {/* Creative Celestial Pearl & Rose-Gold Medallion Countdown */}
-          {timeLeft.isComplete ? (
-            <div className="countdown-complete-banner">
-              <h3>
-                {t.countdownCompleteText ||
-                  '✨ Alhamdulillah! Today is Our Engagement Day ✨'}
-              </h3>
-            </div>
-          ) : (
-            <div className="creative-countdown-stage" role="timer">
-              <div className="countdown-poetic-pill">
-                <span className="hourglass-sparkle">⏳</span>
-                <span>
-                  {t.countdownPoeticText || 'Counting Every Blessed Moment'}
-                </span>
-                <span className="hourglass-sparkle">✨</span>
-              </div>
-
-              <div className="celestial-dials-row">
-                <CelestialCountdownDial
-                  value={padNumber(timeLeft.days)}
-                  label={t.dialDays || 'Days'}
-                  gradId="days"
-                  progressPercent={daysProgress}
-                  isSeconds={false}
-                />
-                <span className="dial-star-connector" aria-hidden="true">
-                  ✦
-                </span>
-                <CelestialCountdownDial
-                  value={padNumber(timeLeft.hours)}
-                  label={t.dialHours || 'Hours'}
-                  gradId="hours"
-                  progressPercent={hoursProgress}
-                  isSeconds={false}
-                />
-                <span className="dial-star-connector" aria-hidden="true">
-                  ✦
-                </span>
-                <CelestialCountdownDial
-                  value={padNumber(timeLeft.minutes)}
-                  label={t.dialMins || 'Mins'}
-                  gradId="mins"
-                  progressPercent={minsProgress}
-                  isSeconds={false}
-                />
-                <span className="dial-star-connector" aria-hidden="true">
-                  ✦
-                </span>
-                <CelestialCountdownDial
-                  value={padNumber(timeLeft.seconds)}
-                  label={t.dialSecs || 'Secs'}
-                  gradId="secs"
-                  progressPercent={secsProgress}
-                  isSeconds={true}
-                />
-              </div>
-            </div>
-          )}
-
-          <FloralGoldDivider />
-
-          {/* Ceremony Venue & Direct Actions */}
-          <div className="book-venue-block">
-            <div className="venue-icon-badge" aria-hidden="true">
-              <svg
-                width="17"
-                height="17"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-              >
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
-            </div>
-
-            <span className="section-eyebrow">
-              {t.venueEyebrow || 'Ceremony Venue'}
-            </span>
-            <h3 className="book-venue-title">{t.venueName || venue.name}</h3>
-            <p className="venue-clean-address">
-              {t.venueAddress ||
-                `${venue.addressLine1}${
-                  venue.cityStateZip ? `, ${venue.cityStateZip}` : ''
-                }`}
-            </p>
-
-            <div className="right-page-actions">
-              <a
-                href={venue.googleMapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-gold-primary btn-compact"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <svg
-                  width="15"
-                  height="15"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.2"
-                >
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                  <circle cx="12" cy="10" r="3" />
-                </svg>
-                <span>{t.openMapsBtn || 'Open Google Maps Location'}</span>
-              </a>
-
-              <button
-                type="button"
-                onClick={handleShareOnWhatsApp}
-                className="btn-whatsapp-compact"
-                title={t.shareWhatsAppBtn || 'Share invitation on WhatsApp'}
-              >
-                <svg
-                  width="14"
-                  height="14"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                >
-                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-                </svg>
-                <span>{t.shareWhatsAppBtn || 'Share on WhatsApp'}</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div className="page-footer-row">
-          {isMobile ? (
-            <>
-              <button
-                type="button"
-                className="page-corner-btn"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handleGoToMobilePage(1);
-                }}
-                title={t.pageBackToBlessings || 'Back to Blessings page'}
-              >
-                {t.pageBackToBlessings || '← Blessings'}
-              </button>
-              <button
-                type="button"
-                className="page-corner-btn page-corner-btn--highlight"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handleGoToMobilePage(0);
-                }}
-                title={t.pageReturnCover || 'Return to Front Cover'}
-              >
-                {t.pageReturnCover || 'Cover ↺'}
-              </button>
-            </>
-          ) : (
-            <>
-              <span className="page-num-label">
-                {t.footerVenueLabel || 'Venue & Date'}
-              </span>
-              <button
-                type="button"
-                className="page-corner-btn page-corner-btn--highlight"
-                onClick={handlePrev}
-                title={t.pageBackToCoverFull || 'Move backward to cover'}
-              >
-                {t.pageBackToCoverFull || '← Back to Cover'}
-              </button>
-            </>
-          )}
-        </div>
-      </>
-    );
-  };
-
-  // --------------------------------------------------------------------------
-  // RENDER COMPONENT (BOOK VIEWPORT)
-  // --------------------------------------------------------------------------
-  const isBackDisabled = isMobile ? mobilePage === 0 : !isOpen;
-  const isNextDisabled = isMobile ? mobilePage === 2 : isOpen;
+  const units = [
+    { value: Math.floor(remaining / 86400000), key: 'dialDays' },
+    { value: Math.floor(remaining / 3600000) % 24, key: 'dialHours' },
+    { value: Math.floor(remaining / 60000) % 60, key: 'dialMins' },
+    { value: Math.floor(remaining / 1000) % 60, key: 'dialSecs' },
+  ];
 
   return (
-    <div
-      className={`twoside-book-viewport ${
-        language === 'te' ? 'lang-te' : 'lang-en'
-      }`}
-      lang={language}
-      onTouchStart={handleTouchStart}
-      onTouchEnd={handleTouchEnd}
-    >
-      {/* Top Header Bar: Page Pills + Language Switcher + WhatsApp Share */}
-      <header className="twoside-top-bar" aria-label="Invitation Navigation">
-        {isMobile ? (
-          <div className="top-nav-pills mobile-nav-pills">
-            <button
-              type="button"
-              className={`spread-pill ${
-                mobilePage === 0 ? 'spread-pill--active' : ''
-              }`}
-              onClick={() => handleGoToMobilePage(0)}
-            >
-              📖 {t.navCover || 'Cover'}
-            </button>
-            <button
-              type="button"
-              className={`spread-pill ${
-                mobilePage === 1 ? 'spread-pill--active' : ''
-              }`}
-              onClick={() => handleGoToMobilePage(1)}
-            >
-              ✨ {t.navBlessings || 'Blessings'}
-            </button>
-            <button
-              type="button"
-              className={`spread-pill ${
-                mobilePage === 2 ? 'spread-pill--active' : ''
-              }`}
-              onClick={() => handleGoToMobilePage(2)}
-            >
-              📍 {t.navVenue || 'Venue'}
-            </button>
-          </div>
-        ) : (
-          <div className="top-nav-pills">
-            <button
-              type="button"
-              className={`spread-pill ${!isOpen ? 'spread-pill--active' : ''}`}
-              onClick={handleCloseDesktop}
-            >
-              {t.navCover || 'Cover'}
-            </button>
-            <button
-              type="button"
-              className={`spread-pill ${isOpen ? 'spread-pill--active' : ''}`}
-              onClick={handleOpenDesktop}
-            >
-              {t.navInsideSpread || 'Inside Spread 📖'}
-            </button>
-          </div>
-        )}
+    <div className="countdown" role="timer" aria-label="Countdown to the engagement">
+      {units.map(({ value, key }) => (
+        <div className="countdown-unit" key={key}>
+          <strong key={value}>{String(value).padStart(2, '0')}</strong>
+          <span>{translations.en[key]}</span>
+          <span lang="te">{translations.te[key]}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
 
-        <div className="top-bar-right-controls">
-          {/* Global Language Toggle Pill (English | తెలుగు) */}
-          <div
-            className="lang-switcher-pill"
-            role="group"
-            aria-label="Select Language"
-          >
-            <button
-              type="button"
-              className={`lang-switch-btn ${
-                language === 'en' ? 'lang-switch-btn--active' : ''
-              }`}
-              onClick={(e) => handleSelectLanguage('en', e)}
-              title="Read in English"
-            >
-              EN
-            </button>
-            <button
-              type="button"
-              className={`lang-switch-btn lang-switch-btn--te ${
-                language === 'te' ? 'lang-switch-btn--active' : ''
-              }`}
-              onClick={(e) => handleSelectLanguage('te', e)}
-              title="తెలుగులో చదవండి (Read in Telugu)"
-              lang="te"
-            >
-              తెలుగు
-            </button>
-          </div>
+export default function InvitationBook({ config }) {
+  const invitationRef = useRef(null);
+  const { couple, welcome, greeting, date, venue, dua, translations } = config;
+  const { en, te } = translations;
+  const firstName = couple.order === 'bride-first' ? en.brideName : en.groomName;
+  const secondName = couple.order === 'bride-first' ? en.groomName : en.brideName;
+  const firstNameTe = couple.order === 'bride-first' ? te.brideName : te.groomName;
+  const secondNameTe = couple.order === 'bride-first' ? te.groomName : te.brideName;
+  const shareText = `${en.whatsappShareText}\n\n${te.whatsappShareText}\n\nInvitation / ఆహ్వాన పత్రిక: ${window.location.href}`;
+  const shareUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
 
-          <button
-            type="button"
-            className="whatsapp-top-btn"
-            onClick={handleShareOnWhatsApp}
-            title={t.shareWhatsAppBtn || 'Share invitation on WhatsApp'}
-          >
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-            </svg>
-            <span className="whatsapp-top-label">
-              {t.navShareShort || 'Share'}
-            </span>
-          </button>
+  useEffect(() => {
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    invitationRef.current.querySelectorAll('.reveal').forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <article className="invitation-card" ref={invitationRef}>
+      <div className="petal-fall" aria-hidden="true">
+        {Array.from({ length: 14 }, (_, index) => (
+          <span className="petal-path" key={index}><span className="petal" /></span>
+        ))}
+      </div>
+      <header className="invitation-header">
+        <FlowerCanopy className="flower-canopy flower-canopy-left" />
+        <FlowerCanopy className="flower-canopy flower-canopy-right" />
+        <FlowerCanopy className="flower-canopy flower-canopy-accent flower-canopy-accent-left" />
+        <FlowerCanopy className="flower-canopy flower-canopy-accent flower-canopy-accent-center" />
+        <FlowerCanopy className="flower-canopy flower-canopy-accent flower-canopy-accent-right" />
+        <FlowerCanopy className="flower-canopy flower-canopy-bottom-left" />
+        <FlowerCanopy className="flower-canopy flower-canopy-bottom-right" />
+        <div className="hero-dust" aria-hidden="true"><span /><span /><span /><span /><span /><span /><span /><span /></div>
+        <div className="hero-layout">
+          <div className="hero-content">
+            <Crescent className="hero-crescent" />
+            <p className="bismillah" lang="ar" dir="rtl">{welcome.bismillahArabic}</p>
+            <div className="title-plaque">
+              <p className="eyebrow">{welcome.badgeText}</p>
+              <p className="eyebrow-te" lang="te">{te.badgeText}</p>
+            </div>
+            <p className="intro">{welcome.guestHonorLabel}</p>
+            <p className="intro-te" lang="te">{te.guestHonorLabel}</p>
+            <h1 className="couple-names">
+              <span>{firstName}</span>
+              <span className="ampersand">&amp;</span>
+              <span>{secondName}</span>
+            </h1>
+            <p className="couple-names-te" lang="te">{firstNameTe} <span>&amp;</span> {secondNameTe}</p>
+            <div className="hero-end-mark" aria-hidden="true"><span /><Rings /><span /></div>
+          </div>
         </div>
       </header>
 
-      {/* Main Book Stage */}
-      <div className="twoside-scene">
-        {/* Desktop Left Side Arrow */}
-        {!isMobile && (
-          <button
-            type="button"
-            className={`book-side-arrow book-side-arrow--prev ${
-              isBackDisabled ? 'is-disabled' : ''
-            }`}
-            onClick={handlePrev}
-            disabled={isBackDisabled}
-            aria-label="Previous (Move Backward)"
-            title="Move backward (← Left Arrow)"
-          >
-            <svg
-              width="22"
-              height="22"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <polyline points="15 18 9 12 15 6" />
-            </svg>
-            <span className="side-arrow-label">{t.navBack || 'Back'}</span>
-          </button>
-        )}
+      <section className="event-details reveal" aria-label="Engagement details">
+        <FlowerBorder />
+        <div className="date-detail">
+          <div className="date-medallion" aria-hidden="true">
+            <span>{date.dayOfMonth}</span>
+          </div>
+          <p className="detail-label">Save the date <span lang="te"> · శుభదినం</span></p>
+          <p className="date-main">{date.dayOfWeek}, {date.monthName} {date.dayOfMonth}, {date.year}</p>
+          <p className="date-te" lang="te">{te.dayOfWeek}, {te.monthName} {date.dayOfMonth}, {date.year}</p>
+          {date.startTimeDisplay && <p className="event-time">{date.startTimeDisplay}</p>}
+        </div>
+        <div className="detail-divider" aria-hidden="true" />
+        <div className="venue-detail">
+          <VenueIcon />
+          <p className="detail-label">{en.venueEyebrow} <span lang="te"> · {te.venueEyebrow}</span></p>
+          <p className="venue-name">{en.venueName}</p>
+          <p className="venue-name-te" lang="te">{te.venueName}</p>
+          <p className="address">{en.venueAddress}</p>
+          <p className="address address-te" lang="te">{te.venueAddress}</p>
+        </div>
+        <div className="actions">
+          <a className="action action-primary" href={venue.googleMapsUrl} target="_blank" rel="noopener noreferrer">
+            <span>View location</span><span lang="te">లొకేషన్ చూడండి</span>
+          </a>
+          <a className="action action-secondary" href={shareUrl} target="_blank" rel="noopener noreferrer">
+            <span>Share on WhatsApp</span><span lang="te">వాట్సాప్‌లో షేర్ చేయండి</span>
+          </a>
+        </div>
+      </section>
 
-        {isMobile ? (
-          /* ================================================================
-             MOBILE VIEW: 3D Page-Turning Hardcover Book
-             DOM order: Sheet 2 (bottom) -> Sheet 1 (middle) -> Sheet 0 Cover (TOP)
-             Guaranteed to ALWAYS start on Sheet 0 (Front Cover)!
-             ================================================================ */
-          <div className="mobile-3d-book">
-            {/* Bound Velvet & Gold Left Spine */}
-            <div className="mobile-book-spine" aria-hidden="true">
-              <span className="spine-gold-rib" />
-              <span className="spine-gold-rib" />
-              <span className="spine-gold-rib" />
-              <span className="spine-gold-rib" />
-              <span className="spine-gold-rib" />
+      <div className="story-composition">
+        <section className="blessings reveal" aria-label="Invitation and blessings">
+          <FlowerBorder />
+          <StarMark className="blessing-star" />
+          <div className="blessing-grid">
+            <div className="blessing-panel">
+              <p className="salam" lang="ar" dir="rtl">{greeting.salamArabic}</p>
+              <p className="blessing-copy">{en.invitationLead}</p>
+              <p className="blessing-copy blessing-copy-te" lang="te">{te.invitationLead}</p>
             </div>
-
-            {/* Stacked Gilded Paper Edges on Right & Bottom */}
-            <div className="mobile-book-edges" aria-hidden="true" />
-
-            {/* SHEET 2 (Base in DOM): INSIDE PAGE 2 (Save the Date, Countdown & Venue) */}
-            <div
-              className={`mobile-3d-sheet mobile-sheet--page2 ${
-                mobilePage === 2 ? 'mobile-sheet--active' : 'mobile-sheet--under'
-              }`}
-              aria-hidden={mobilePage !== 2}
-            >
-              <div className="leaf-face page-right mobile-sheet-face">
-                {renderRightPageContent()}
-              </div>
-            </div>
-
-            {/* SHEET 1 (Middle in DOM): INSIDE PAGE 1 (Blessings & Couple) */}
-            <div
-              className={`mobile-3d-sheet mobile-sheet--page1 ${
-                mobilePage > 1
-                  ? 'mobile-sheet--turned'
-                  : mobilePage === 1
-                  ? 'mobile-sheet--active'
-                  : 'mobile-sheet--under'
-              }`}
-              aria-hidden={mobilePage !== 1}
-            >
-              <div className="leaf-face page-right mobile-sheet-face">
-                {renderLeftPageContent()}
-              </div>
-            </div>
-
-            {/* SHEET 0 (Top in DOM): FRONT COVER (Face of the Book) */}
-            <div
-              className={`mobile-3d-sheet mobile-sheet--cover ${
-                mobilePage > 0 ? 'mobile-sheet--turned' : 'mobile-sheet--active'
-              }`}
-              onClick={
-                mobilePage === 0 ? () => handleGoToMobilePage(1) : undefined
-              }
-              role={mobilePage === 0 ? 'button' : undefined}
-              tabIndex={mobilePage === 0 ? 0 : -1}
-              aria-hidden={mobilePage !== 0}
-              aria-label={t.openBookCta || 'Open Invitation Book'}
-            >
-              <div className="leaf-face cover-face mobile-sheet-face">
-                {renderCoverContent()}
-              </div>
+            <div className="blessing-panel blessing-prayer">
+              <p className="dua" lang="ar" dir="rtl">{dua.blessingDuaArabic}</p>
+              <p className="blessing-copy">{en.blessingDuaTranslation}</p>
+              <p className="blessing-copy blessing-copy-te" lang="te">{te.blessingDuaTranslation}</p>
             </div>
           </div>
-        ) : (
-          /* ================================================================
-             DESKTOP VIEW: Centered closed cover unfolding into 2-sided spread
-             DOM order: Static Right Page first (hidden when closed),
-             Hinged Cover Leaf last (on top when closed)!
-             ================================================================ */
-          <div
-            className={`twoside-book ${
-              !isOpen ? 'twoside-book--closed' : 'twoside-book--open'
-            }`}
-          >
-            <div className="twoside-center-spine" aria-hidden="true" />
-            <div className="book-page-depth-layers" aria-hidden="true" />
-
-            {/* BASE: RIGHT PAGE (First in DOM, hidden when book is closed so Cover is 100% on top) */}
-            <div
-              className={`book-static-right page-right ${
-                !isOpen ? 'book-static-right--hidden' : ''
-              }`}
-              aria-hidden={!isOpen}
-            >
-              {renderRightPageContent()}
-            </div>
-
-            {/* HINGED COVER LEAF (Last in DOM so Front Cover is guaranteed on top when closed) */}
-            <div
-              className={`book-leaf cover-leaf ${
-                isOpen ? 'book-leaf--turned' : ''
-              }`}
-            >
-              {/* FRONT: 3D ANIMATED COUPLE COVER */}
-              <div
-                className="leaf-face leaf-front cover-face"
-                onClick={!isOpen ? handleOpenDesktop : undefined}
-                role={!isOpen ? 'button' : undefined}
-                tabIndex={!isOpen ? 0 : -1}
-                aria-label={
-                  !isOpen ? t.openBookCta || 'Open Invitation Book' : undefined
-                }
-              >
-                {renderCoverContent()}
-              </div>
-
-              {/* BACK: LEFT PAGE */}
-              <div className="leaf-face leaf-back page-left">
-                {renderLeftPageContent()}
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Desktop Right Side Arrow */}
-        {!isMobile && (
-          <button
-            type="button"
-            className={`book-side-arrow book-side-arrow--next ${
-              isNextDisabled ? 'is-disabled' : ''
-            }`}
-            onClick={handleNext}
-            disabled={isNextDisabled}
-            aria-label="Next (Move Forward)"
-            title="Move forward (→ Right Arrow)"
-          >
-            <span className="side-arrow-label">{t.navNext || 'Next'}</span>
-            <svg
-              width="22"
-              height="22"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <polyline points="9 18 15 12 9 6" />
-            </svg>
-          </button>
-        )}
+        </section>
       </div>
 
-      {/* Bottom Navigation Bar */}
-      <footer className="twoside-bottom-nav" aria-label="Book Navigation">
-        <button
-          type="button"
-          className={`nav-btn-pill nav-btn-pill--prev ${
-            isBackDisabled ? 'nav-btn-pill--disabled' : ''
-          }`}
-          onClick={handlePrev}
-          disabled={isBackDisabled}
-          title={t.navPrev || 'Previous Page'}
-          aria-label={t.navPrev || 'Previous Page'}
-        >
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <polyline points="15 18 9 12 15 6" />
-          </svg>
-          <span>{t.navPrev || 'Prev'}</span>
-        </button>
-
-        {/* Page Indicator Dots */}
-        <div className="book-spread-nav" role="tablist">
-          {isMobile ? (
-            <>
-              {[
-                { idx: 0, label: t.navCover || 'Cover' },
-                { idx: 1, label: t.navBlessings || 'Blessings' },
-                { idx: 2, label: t.navVenue || 'Venue' },
-              ].map((item, i) => (
-                <React.Fragment key={item.idx}>
-                  {i > 0 && <span className="spread-separator">•</span>}
-                  <button
-                    type="button"
-                    className={`spread-dot-pill ${
-                      mobilePage === item.idx ? 'spread-dot-pill--active' : ''
-                    }`}
-                    onClick={() => handleGoToMobilePage(item.idx)}
-                    role="tab"
-                    aria-selected={mobilePage === item.idx}
-                  >
-                    <span className="dot-indicator" />
-                    <span className="dot-label">{item.label}</span>
-                  </button>
-                </React.Fragment>
-              ))}
-            </>
-          ) : (
-            <>
-              <button
-                type="button"
-                className={`spread-dot-pill ${
-                  !isOpen ? 'spread-dot-pill--active' : ''
-                }`}
-                onClick={handleCloseDesktop}
-                role="tab"
-                aria-selected={!isOpen}
-              >
-                <span className="dot-indicator" />
-                <span className="dot-label">{t.navCover || 'Cover'}</span>
-              </button>
-              <span className="spread-separator">•</span>
-              <button
-                type="button"
-                className={`spread-dot-pill ${
-                  isOpen ? 'spread-dot-pill--active' : ''
-                }`}
-                onClick={handleOpenDesktop}
-                role="tab"
-                aria-selected={isOpen}
-              >
-                <span className="dot-indicator" />
-                <span className="dot-label">
-                  {t.navInsideShort || 'Inside'}
-                </span>
-              </button>
-            </>
-          )}
-        </div>
-
-        <button
-          type="button"
-          className={`nav-btn-pill nav-btn-pill--next ${
-            isNextDisabled ? 'nav-btn-pill--disabled' : ''
-          }`}
-          onClick={handleNext}
-          disabled={isNextDisabled}
-          title={t.navNext || 'Next Page'}
-          aria-label={t.navNext || 'Next Page'}
-        >
-          <span>{t.navNext || 'Next'}</span>
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <polyline points="9 18 15 12 9 6" />
-          </svg>
-        </button>
+      <section className="countdown-section reveal" aria-label="Countdown">
+        <FlowerBorder />
+        <StarMark className="countdown-star" />
+        <p className="detail-label">Counting the moments <span lang="te"> · ఆ శుభ ఘడియల కోసం</span></p>
+        <Countdown date={date} translations={translations} />
+      </section>
+      <footer className="invitation-footer">
+        <FlowerBorder />
+        <p>{dua.closingNote}</p>
+        <p lang="te">{te.closingNote}</p>
       </footer>
-    </div>
+    </article>
   );
 }

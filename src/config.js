@@ -118,7 +118,7 @@ const invitationConfig = {
       openMapsBtn: "Open Google Maps Location",
       shareWhatsAppBtn: "Share on WhatsApp",
       whatsappShareText:
-        "✨ *Bismillahir Rahmanir Rahim* ✨\n\nAssalamu Alaikum! You are cordially invited to the Engagement Ceremony of *Sarithala Chandu & Vuluvalapalli Kulsum* on *December 13, 2026*.\n\n📍 *Location:* https://maps.app.goo.gl/TFqwUZuLNMvgzB3x8\n\nView the invitation book here:",
+        "✨ *Bismillahir Rahmanir Rahim* ✨\n\nAssalamu Alaikum! You are cordially invited to the Engagement Ceremony of *Sarithala Chandu & Vuluvalapalli Kulsum* on *December 13, 2026*.\n\n📍 *Location:* https://maps.app.goo.gl/TFqwUZuLNMvgzB3x8",
       navCover: "Cover",
       navBlessings: "Blessings",
       navVenue: "Venue",
@@ -145,6 +145,8 @@ const invitationConfig = {
       groomRole: "వరుడు",
       brideRole: "వధువు",
       badgeText: "నిశ్చితార్థ ఆహ్వాన పత్రిక",
+      guestHonorLabel: "మా ఆనందంలో పాలుపంచుకోమని మిమ్మల్ని సాదరంగా ఆహ్వానిస్తున్నాము",
+      closingNote: "మీ రాక మరియు దీవెనలే మాకు గొప్ప ఆశీర్వాదం.",
       openBookCta: "ఆహ్వాన పత్రిక తెరవండి",
       salamTransliteration: "అస్సలాము అలైకుమ్ వ రహ్మతుల్లాహి వ బరకాతుహు",
       invitationLead:
@@ -167,7 +169,7 @@ const invitationConfig = {
       openMapsBtn: "గూగుల్ మ్యాప్స్ లొకేషన్ చూడండి",
       shareWhatsAppBtn: "వాట్సాప్‌లో షేర్ చేయండి",
       whatsappShareText:
-        "✨ *బిస్మిల్లాహిర్ రహ్మానిర్ రహీమ్* ✨\n\nఅస్సలాము అలైకుమ్! *డిసెంబర్ 13, 2026 (ఆదివారం)* నాడు జరగబోయే *సరితాల చాందు & వులువలపల్లి కుల్సుమ్* గారి నిశ్చితార్థ వేడుకకు మిమ్మల్ని సాదరంగా ఆహ్వానిస్తున్నాము.\n\n📍 *వేదిక లొకేషన్:* https://maps.app.goo.gl/TFqwUZuLNMvgzB3x8\n\nఆహ్వాన పత్రికను ఇక్కడ చూడండి:",
+        "✨ *బిస్మిల్లాహిర్ రహ్మానిర్ రహీమ్* ✨\n\nఅస్సలాము అలైకుమ్! *డిసెంబర్ 13, 2026 (ఆదివారం)* నాడు జరగబోయే *సరితాల చాందు & వులువలపల్లి కుల్సుమ్* గారి నిశ్చితార్థ వేడుకకు మిమ్మల్ని సాదరంగా ఆహ్వానిస్తున్నాము.\n\n📍 *వేదిక లొకేషన్:* https://maps.app.goo.gl/TFqwUZuLNMvgzB3x8",
       navCover: "ముఖచిత్రం",
       navBlessings: "ఆశీస్సులు",
       navVenue: "వేదిక",
